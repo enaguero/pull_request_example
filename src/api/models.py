@@ -23,6 +23,7 @@ class User(db.Model):
 class Pet(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(120), unique=True, nullable=False)
+    breed: Mapped[str] = mapped_column(nullable=False)
 
     def serialize(self):
         return {
